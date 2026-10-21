@@ -1,3 +1,4 @@
+
 def is_valid_port(port):
     return 1 <= port <= 65535
 
@@ -18,10 +19,16 @@ def main():
     ports = raw_ports.split(",")
 
     for item in ports:
+        cleaned_item = item.strip()
+
+        if not cleaned_item:
+            print("Invalid input: empty item")
+            continue
+
         try:
-            current_port = int(item.strip())
+            current_port = int(cleaned_item)
         except ValueError:
-            print("Invalid input:", item.strip())
+            print("Invalid input:", cleaned_item)
             continue
 
         if is_valid_port(current_port):
@@ -32,3 +39,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
